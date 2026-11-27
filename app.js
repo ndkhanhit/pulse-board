@@ -244,11 +244,12 @@ function renderAll() {
         const extBadge = pos.tp_extensions > 0 ? `<span class="badge badge-ok">NỚI TP x${pos.tp_extensions}</span>` : "";
         const partBadge = pos.partial_taken ? `<span class="badge badge-ok">CHỐT 40%</span>` : "";
         const trailBadge = pos.trailing_active ? `<span class="badge badge-info">TRAIL ĐỘNG</span>` : "";
+        const slShieldBadge = pos.server_sl_active ? `<span class="badge badge-ok">🛡️ SL MÁY CHỦ</span>` : "";
         const exitNote = pos.exit_status ? `<div class="sub-cell mono" style="color:#93c5fd;">⚡ ${pos.exit_status}</div>` : "";
         return `
           <div class="pos-card">
             <div class="pos-top">
-              <div class="pos-title"><span class="pos-symbol">${pos.symbol}</span>${venueTag}${sideTag}${extBadge}${partBadge}${trailBadge}</div>
+              <div class="pos-title"><span class="pos-symbol">${pos.symbol}</span>${venueTag}${sideTag}${slShieldBadge}${extBadge}${partBadge}${trailBadge}</div>
               <div class="pos-pnl-box mono">
                 <div class="pos-pnl-main ${cls}">${fmtMoney(pos.live_unrealized_pnl, true)} USDT</div>
                 <div class="sub-cell ${cls}">${fmtPct(pos.live_roe_pct)} ROE ${isArb ? "• Funding Yield" : `• ${pos.live_r >= 0 ? "+" : ""}${pos.live_r.toFixed(2)}R`}</div>
