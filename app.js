@@ -241,10 +241,14 @@ function renderAll() {
           ? `<span class="badge badge-danger">SHORT</span>`
           : `<span class="badge badge-buy">LONG</span>`;
         const cls = pnlClass(pos.live_unrealized_pnl);
+        const extBadge = pos.tp_extensions > 0 ? `<span class="badge badge-ok">NỚI TP x${pos.tp_extensions}</span>` : "";
+        const partBadge = pos.partial_taken ? `<span class="badge badge-ok">CHỐT 40%</span>` : "";
+        const trailBadge = pos.trailing_active ? `<span class="badge badge-info">TRAIL ĐỘNG</span>` : "";
+        const exitNote = pos.exit_status ? `<div class="sub-cell mono" style="color:#93c5fd;">⚡ ${pos.exit_status}</div>` : "";
         return `
           <div class="pos-card">
             <div class="pos-top">
-              <div class="pos-title"><span class="pos-symbol">${pos.symbol}</span>${venueTag}${sideTag}</div>
+              <div class="pos-title"><span class="pos-symbol">${pos.symbol}</span>${venueTag}${sideTag}${extBadge}${partBadge}${trailBadge}</div>
               <div class="pos-pnl-box mono">
                 <div class="pos-pnl-main ${cls}">${fmtMoney(pos.live_unrealized_pnl, true)} USDT</div>
                 <div class="sub-cell ${cls}">${fmtPct(pos.live_roe_pct)} ROE ${isArb ? "• Funding Yield" : `• ${pos.live_r >= 0 ? "+" : ""}${pos.live_r.toFixed(2)}R`}</div>
@@ -256,6 +260,7 @@ function renderAll() {
               <div><span class="muted">Ký quỹ / Giá trị</span><strong>$${fmtMoney(pos.margin_usdt)}</strong></div>
               <div><span class="muted">Rủi ro tối đa</span><strong class="warn-text">$${fmtMoney(pos.initial_risk_usdt)}</strong></div>
             </div>
+            ${exitNote}
             ${
               isArb
                 ? `<div class="sub-cell mono">${(pos.reasons || [])[0] || "Delta-Neutral Spot 1x + Short Perp 1x"}</div>`
@@ -263,7 +268,7 @@ function renderAll() {
                     <div class="sl-tp-labels mono">
                       <span class="neg">SL: ${fmtPrice(pos.stop_loss)} (${fmtPct(pos.sl_dist)})</span>
                       <span>Qty: ${pos.qty}</span>
-                      <span class="pos">TP: ${fmtPrice(pos.take_profit)} (${fmtPct(pos.tp_dist)})</span>
+                      <span class="pos">TP động: ${fmtPrice(pos.take_profit)} (${fmtPct(pos.tp_dist)})</span>
                     </div>
                     <div class="sl-tp-track"><div class="sl-tp-marker" style="left:${pos.progress.toFixed(1)}%"></div></div>
                   </div>`
