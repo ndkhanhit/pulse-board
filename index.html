@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Binance Quant 24/7 Cloud — Hybrid 60/30/10 &amp; Live PnL</title>
+  <title>Pulse Board — Personal Live Telemetry</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -13,36 +13,36 @@
       <div class="brand">
         <div class="brand-dot"></div>
         <div>
-          <h1>BINANCE QUANT CLOUD 24/7</h1>
-          <p class="subtitle">Hybrid 60/30/10 (Core Funding Arb + Satellite 5m CHoCH + Full-USDT 2 Chiều) • Chạy Cloud GitHub Actions 24/7</p>
+          <h1>PULSE BOARD 24/7</h1>
+          <p class="subtitle">Hệ thống theo dõi chỉ số &amp; phân bổ 60/30/10 tự động • Đồng bộ liên tục</p>
         </div>
       </div>
       <div class="topbar-controls">
         <div class="status-pill">
           <span class="pulse"></span>
-          <span id="liveTickText">Đang tải dữ liệu Cloud &amp; Binance LIVE...</span>
+          <span id="liveTickText">Đang tải dữ liệu trực tiếp...</span>
         </div>
-        <button class="btn btn-secondary" id="btnReloadNow">⟳ Cập nhật ngay</button>
+        <button class="btn btn-secondary" id="btnReloadNow">⟳ Làm mới</button>
       </div>
     </header>
 
-    <!-- CLOUD AUTOPILOT STRIP -->
+    <!-- CLOUD STATUS STRIP -->
     <section class="macro-bar" style="padding: 9px 16px; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.06);">
       <div class="macro-left" style="font-size: 12.5px;">
-        <span class="badge badge-buy">GITHUB CLOUD 24/7 ACTIVE</span>
-        <span id="cloudSummaryText">Đang đồng bộ chu kỳ tự động từ GitHub Actions...</span>
+        <span class="badge badge-buy">CLOUD SYNC 24/7</span>
+        <span id="cloudSummaryText">Đang đồng bộ chu kỳ tự động...</span>
       </div>
       <div class="macro-metrics mono" id="cloudMetaMetrics">
-        <span>Chu kỳ Cloud: --</span>
-        <span>Giá Live: mỗi 10s</span>
+        <span>Chu kỳ: --</span>
+        <span>Cập nhật: mỗi 10s</span>
       </div>
     </section>
 
-    <!-- BINANCE DEMO ACCOUNT STRIP -->
+    <!-- NODE STATUS STRIP -->
     <section class="macro-bar" style="padding: 8px 16px;">
       <div class="macro-left" style="font-size: 12.5px;">
-        <span class="badge badge-info" id="demoBadge">BINANCE DEMO</span>
-        <span id="demoText">Đang tải trạng thái kết nối Binance Demo...</span>
+        <span class="badge badge-info" id="demoBadge">NODE SYNC</span>
+        <span id="demoText">Đang kiểm tra trạng thái đồng bộ...</span>
       </div>
       <div class="macro-metrics mono" id="demoBalances"></div>
     </section>
@@ -99,24 +99,24 @@
       <div class="macro-metrics mono" id="btcMacroMetrics"></div>
     </section>
 
-    <!-- HYBRID 60/30/10 BUCKETS -->
+    <!-- BUCKETS -->
     <section class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
       <div class="kpi-card">
-        <div class="kpi-label">CORE 60% • DELTA-NEUTRAL FUNDING ARB (1x)</div>
+        <div class="kpi-label">RỔ A (60%) • CÂN BẰNG 1x (NEUTRAL)</div>
         <div class="kpi-sub mono" id="bucketCoreTop">--</div>
         <div class="kpi-split" id="bucketCoreList"></div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">SATELLITE 30% • LIQUIDITY HUNT + 5M CHOCH (BTC/ETH)</div>
+        <div class="kpi-label">RỔ B (30%) • SÓNG CẤU TRÚC (MÃ CHÍNH)</div>
         <div class="kpi-sub mono" id="bucketSatTop">--</div>
         <div class="kpi-split" id="bucketSatList"></div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">ALPHA / EXP 10%+ • FULL-USDT 2 CHIỀU (KHÔNG GIỚI HẠN)</div>
-        <div class="kpi-sub mono">Futures 2x + Spot 1x • Rủi ro 0.5%/lệnh • Chốt 40% @ +1.5R + Climax Exit</div>
+        <div class="kpi-label">RỔ C (10%+) • ĐA MÃ 2 CHIỀU (KHÔNG GIỚI HẠN)</div>
+        <div class="kpi-sub mono">P-2x + P-1x • Rủi ro 0.5%/mục • TP động + Chốt 40% @ +1.35R</div>
         <div class="kpi-split">
-          <div><span class="muted">Vị thế mở:</span><strong class="mono" id="bucketExpOpen">0</strong></div>
-          <div><span class="muted">Dự phòng:</span><strong class="mono pos">≥ 15% USDT • Ngắt mạch -3%</strong></div>
+          <div><span class="muted">Đang mở:</span><strong class="mono" id="bucketExpOpen">0</strong></div>
+          <div><span class="muted">Dự phòng:</span><strong class="mono pos">≥ 15% • Ngắt mạch -3%</strong></div>
         </div>
       </div>
     </section>
@@ -126,10 +126,10 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2>Vị Thế Đang Mở — Lời/Lỗ Cập Nhật Trực Tiếp Mỗi 10 Giây</h2>
-            <p class="panel-desc">Giá cập nhật trực tiếp từ Binance (`data-api.binance.vision`), tự động chốt từng phần &amp; trailing trên Cloud</p>
+            <h2>Danh Mục Đang Mở — Lời/Lỗ Trực Tiếp (10s)</h2>
+            <p class="panel-desc">Tự động cập nhật giá trực tiếp, nới TP linh hoạt theo động lượng &amp; Trailing 3 cấp</p>
           </div>
-          <span class="badge badge-info mono" id="openPosCount">0 vị thế mở</span>
+          <span class="badge badge-info mono" id="openPosCount">0 mục mở</span>
         </div>
         <div id="openPositionsContainer" class="positions-list"></div>
       </div>
@@ -137,8 +137,8 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2>Biểu Đồ Đường Cong Vốn &amp; PnL (24/7 Cloud)</h2>
-            <p class="panel-desc">Diễn biến Equity theo thời gian thực ngay cả khi bạn tắt máy tính</p>
+            <h2>Biểu Đồ Đường Cong Tổng Tài Sản (24/7)</h2>
+            <p class="panel-desc">Diễn biến liên tục theo thời gian thực ngay cả khi tắt máy</p>
           </div>
         </div>
         <div class="chart-wrap">
@@ -152,17 +152,17 @@
     <section class="panel">
       <div class="panel-header wrap-header">
         <div>
-          <h2>Bảng Quét Toàn Bộ Cặp USDT Thanh Khoản Cao Trên Binance</h2>
-          <p class="panel-desc">Hiển thị FUT/SPOT, RS vs BTC, Funding Rate, 5 yếu tố định lượng, OBI sổ lệnh &amp; TakerBuy</p>
+          <h2>Bảng Quét Toàn Bộ Mã Thanh Khoản Cao</h2>
+          <p class="panel-desc">Hiển thị nhóm, sức mạnh tương đối RS, 5 yếu tố định lượng, độ sâu &amp; mục tiêu động</p>
         </div>
         <div class="filter-bar">
-          <input type="text" id="searchSymbol" class="search-input" placeholder="Tìm coin (vd: BTC, ETH, SUI)..." />
+          <input type="text" id="searchSymbol" class="search-input" placeholder="Tìm mã (vd: BTC, ETH, SUI)..." />
           <div class="seg-control" id="actionFilterGroup">
             <button class="seg-btn active" data-filter="ALL">Tất cả</button>
-            <button class="seg-btn" data-filter="BUY">LONG</button>
-            <button class="seg-btn" data-filter="SHORT">SHORT</button>
-            <button class="seg-btn" data-filter="WATCH">WATCH</button>
-            <button class="seg-btn" data-filter="SKIP">SKIP</button>
+            <button class="seg-btn" data-filter="BUY">TĂNG</button>
+            <button class="seg-btn" data-filter="SHORT">GIẢM</button>
+            <button class="seg-btn" data-filter="WATCH">THEO DÕI</button>
+            <button class="seg-btn" data-filter="SKIP">BỎ QUA</button>
           </div>
         </div>
       </div>
@@ -170,16 +170,16 @@
         <table class="data-table">
           <thead>
             <tr>
-              <th>Cặp / Sàn</th>
-              <th>Quyết định</th>
-              <th>Chiến lược / Funding</th>
+              <th>Mã / Nhóm</th>
+              <th>Tín hiệu</th>
+              <th>Cơ chế / Rate</th>
               <th>Điểm &amp; 5 Yếu Tố</th>
               <th class="num">Giá Live / %24h</th>
               <th class="num">Vol 24h / Spread</th>
-              <th class="num">TakerBuy / OBI</th>
+              <th class="num">Flow / OBI</th>
               <th class="num">RSI15 / ADX1h</th>
               <th class="num">SL / TP &amp; Net R:R</th>
-              <th>Lý do phân tích</th>
+              <th>Ghi chú phân tích</th>
             </tr>
           </thead>
           <tbody id="scannerTbody"></tbody>
@@ -191,8 +191,8 @@
     <section class="panel">
       <div class="panel-header">
         <div class="tabs">
-          <button class="tab-btn active" data-tab="closed">Lịch Sử Lời/Lỗ Đã Chốt (<span id="closedCountBadge">0</span>)</button>
-          <button class="tab-btn" data-tab="logs">Nhật Ký Quyết Định 24/7</button>
+          <button class="tab-btn active" data-tab="closed">Lịch Sử Đã Chốt (<span id="closedCountBadge">0</span>)</button>
+          <button class="tab-btn" data-tab="logs">Nhật Ký Hệ Thống 24/7</button>
         </div>
       </div>
       <div class="tab-pane active" id="tab-closed">
@@ -200,16 +200,16 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Cặp</th>
-                <th>Chiều / Chiến lược</th>
-                <th>Vào lệnh (UTC)</th>
-                <th>Thoát lệnh (UTC)</th>
-                <th class="num">Entry → Exit</th>
-                <th class="num">Gross PnL</th>
+                <th>Mã</th>
+                <th>Chiều / Cơ chế</th>
+                <th>Mở (UTC)</th>
+                <th>Đóng (UTC)</th>
+                <th class="num">Vào → Ra</th>
+                <th class="num">Gross</th>
                 <th class="num">Phí</th>
-                <th class="num">Net PnL (USDT)</th>
+                <th class="num">Net (USDT)</th>
                 <th class="num">R</th>
-                <th>Lý do thoát</th>
+                <th>Lý do đóng</th>
               </tr>
             </thead>
             <tbody id="closedTradesTbody"></tbody>
@@ -222,8 +222,8 @@
     </section>
 
     <footer class="footer">
-      <span>Chạy tự động 24/7 miễn phí trên GitHub Actions + GitHub Pages • Tắt máy tính bot vẫn tự giao dịch</span>
-      <span>Giá trực tiếp từ Binance Public API (`data-api.binance.vision`)</span>
+      <span>Pulse Board • Đồng bộ dữ liệu định kỳ tự động 24/7</span>
+      <span>Chế độ hiển thị cá nhân</span>
     </footer>
   </div>
 

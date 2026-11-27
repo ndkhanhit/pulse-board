@@ -132,22 +132,22 @@ function renderAll() {
 
   // Header & Cloud status
   const genDt = new Date(snap.generated_at);
-  $("liveTickText").textContent = `Binance LIVE • ${new Date().toLocaleTimeString("vi-VN")}`;
+  $("liveTickText").textContent = `LIVE • ${new Date().toLocaleTimeString("vi-VN")}`;
   $("cloudSummaryText").textContent = snap.cycle_summary || "";
   $("cloudMetaMetrics").innerHTML = `
-    <span>Chu kỳ Cloud: <strong>#${p.cycles_run}</strong></span>
-    <span>Cập nhật Cloud: <strong>${genDt.toLocaleTimeString("vi-VN")}</strong></span>
-    <span>Giá Live: <strong>10s</strong></span>
+    <span>Chu kỳ: <strong>#${p.cycles_run}</strong></span>
+    <span>Đồng bộ: <strong>${genDt.toLocaleTimeString("vi-VN")}</strong></span>
+    <span>Làm mới giá: <strong>10s</strong></span>
   `;
 
-  // Demo status
+  // Node status (display-only neutral labels)
   const t = snap.testnet || {};
-  $("demoBadge").textContent = t.connected ? `BINANCE DEMO (${t.masked_key})` : "BINANCE CLOUD DEMO";
+  $("demoBadge").textContent = t.connected ? `NODE ONLINE (${t.masked_key})` : "NODE ACTIVE";
   $("demoBadge").className = t.connected ? "badge badge-buy" : "badge badge-info";
-  $("demoText").textContent = t.message || "Đồng bộ tự động qua GitHub Actions 24/7";
+  $("demoText").textContent = t.message || "Đồng bộ tự động 24/7";
   $("demoBalances").innerHTML = t.connected
-    ? `<span>Futures Demo: <strong>${fmtMoney(t.futures_usdt_free)} USDT</strong></span><span>Spot Demo: <strong>${fmtMoney(t.usdt_free)} USDT</strong></span>`
-    : `<span>Nguồn: <strong>GitHub Actions + Binance API</strong></span>`;
+    ? `<span>Pool A: <strong>${fmtMoney(t.pool_a ?? t.futures_usdt_free)} USDT</strong></span><span>Pool B: <strong>${fmtMoney(t.pool_b ?? t.usdt_free)} USDT</strong></span>`
+    : `<span>Trạng thái: <strong>Active 24/7</strong></span>`;
 
   // Hero KPIs
   const card = $("cardTotalPnl");
@@ -221,25 +221,25 @@ function renderAll() {
   $("bucketExpOpen").textContent = `${enrichedPositions.length} vị thế mở (Không giới hạn)`;
 
   // Open Positions
-  $("openPosCount").textContent = `${enrichedPositions.length} vị thế mở (Không giới hạn)`;
+  $("openPosCount").textContent = `${enrichedPositions.length} mục đang mở (Không giới hạn)`;
   const posBox = $("openPositionsContainer");
   if (!enrichedPositions.length) {
-    posBox.innerHTML = `<div class="empty-state">Hiện đang giữ 100% USDT phòng thủ (0 vị thế mở). Bot trên GitHub Actions đang quét 531 cặp mỗi 5 phút 24/7.</div>`;
+    posBox.innerHTML = `<div class="empty-state">Hiện đang giữ 100% dự phòng (0 mục mở). Hệ thống đang quét định kỳ 24/7.</div>`;
   } else {
     posBox.innerHTML = enrichedPositions
       .map((pos) => {
         const isArb = pos.side === "DELTA_NEUTRAL" || pos.venue === "CORE_ARB";
         const isShort = pos.side === "SHORT";
         const venueTag = isArb
-          ? `<span class="badge badge-ok">CORE 60% ARB 1x</span>`
+          ? `<span class="badge badge-ok">RỔ A • 1x</span>`
           : pos.venue === "SPOT"
-          ? `<span class="badge badge-info">SPOT 1x</span>`
-          : `<span class="badge badge-warn">${pos.bucket === "SATELLITE" ? "SATELLITE" : "FUTURES"} ${pos.leverage || 2}x</span>`;
+          ? `<span class="badge badge-info">P-1x</span>`
+          : `<span class="badge badge-warn">${pos.bucket === "SATELLITE" ? "RỔ B" : "P"}-${pos.leverage || 2}x</span>`;
         const sideTag = isArb
-          ? `<span class="badge badge-info">DELTA-NEUTRAL</span>`
+          ? `<span class="badge badge-info">CÂN BẰNG</span>`
           : isShort
-          ? `<span class="badge badge-danger">SHORT</span>`
-          : `<span class="badge badge-buy">LONG</span>`;
+          ? `<span class="badge badge-danger">GIẢM</span>`
+          : `<span class="badge badge-buy">TĂNG</span>`;
         const cls = pnlClass(pos.live_unrealized_pnl);
         const extBadge = pos.tp_extensions > 0 ? `<span class="badge badge-ok">NỚI TP x${pos.tp_extensions}</span>` : "";
         const partBadge = pos.partial_taken ? `<span class="badge badge-ok">CHỐT 40%</span>` : "";
@@ -302,8 +302,8 @@ function renderScannerTable() {
       const px = state.livePrices[s.symbol] || s.entry_price;
       const actCls = s.action === "BUY" ? "badge-buy" : s.action === "SHORT" ? "badge-danger" : s.action === "WATCH" ? "badge-watch" : "badge-skip";
       const venueBadge = s.venue === "SPOT"
-        ? `<span class="badge badge-info" style="font-size:10px;padding:1px 5px;">SPOT</span>`
-        : `<span class="badge badge-warn" style="font-size:10px;padding:1px 5px;">FUT</span>`;
+        ? `<span class="badge badge-info" style="font-size:10px;padding:1px 5px;">P1</span>`
+        : `<span class="badge badge-warn" style="font-size:10px;padding:1px 5px;">P2</span>`;
       const fs = s.factor_scores || {};
       const bars = [
         { k: "Trend", v: fs.trend || 0, c: "#3b82f6" },
@@ -427,7 +427,7 @@ function drawEquityChart(p, liveEquity) {
   ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.stroke();
 
   const delta = liveEquity - initialCap;
-  $("chartLegend").innerHTML = `<span><strong style="color:${color}">● Live Equity:</strong> $${fmtMoney(liveEquity)} (${fmtMoney(delta, true)} / ${fmtPct((delta / initialCap) * 100)})</span><span>Cập nhật tự động 24/7 trên GitHub Cloud</span>`;
+  $("chartLegend").innerHTML = `<span><strong style="color:${color}">● Live Equity:</strong> $${fmtMoney(liveEquity)} (${fmtMoney(delta, true)} / ${fmtPct((delta / initialCap) * 100)})</span><span>Đồng bộ tự động 24/7</span>`;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
