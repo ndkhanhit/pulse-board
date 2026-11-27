@@ -204,12 +204,40 @@ function renderAll() {
   const arbs = b.core_arbs || [];
   const qualArbs = arbs.filter((a) => a.qualified);
   $("bucketCoreTop").textContent = qualArbs.length
-    ? `${qualArbs.length} cặp ĐẠT CHUẨN Delta-Neutral 1x (Buy Spot + Short Perp)`
-    : `Đã quét ${arbs.length} cặp funding — Chờ APY > 5.5% & basis < 0.3%`;
+    ? `${qualArbs.length} mã ĐẠT CHUẨN Cân Bằng 1x (Vol >= $50M, APY >= 11%)`
+    : `Đã quét ${arbs.length} mã lớn (>= $50M) — Chờ APY >= 11% & lệch < 0.3%`;
   $("bucketCoreList").innerHTML = arbs
     .slice(0, 2)
     .map((a) => `<div><span class="muted">${a.symbol} (${a.qualified ? "ĐẠT" : "CHỜ"})</span><strong class="mono ${a.qualified ? "pos" : ""}">APY ${a.annualized_apy_pct >= 0 ? "+" : ""}${a.annualized_apy_pct}%</strong></div>`)
     .join("");
+
+  // Adaptive Self-Learning Panel
+  const lrn = snap.learning || null;
+  if (lrn && $("learnerParamsBar")) {
+    const gp = lrn.global_params || {};
+    const diag = lrn.exit_diagnostics || {};
+    const badge = $("learnerStatusBadge");
+    if (gp.defensive_mode) {
+      badge.className = "badge badge-danger mono";
+      badge.textContent = `PHÒNG THỦ (${diag.consec_losses || 0}L liên tiếp)`;
+    } else {
+      badge.className = "badge badge-ok mono";
+      badge.textContent = `ĐÃ HỌC ${lrn.total_reviewed_trades || 0} MỤC`;
+    }
+    const minScore = (68.0 + Number(gp.min_score_delta || 0)).toFixed(1);
+    $("learnerParamsBar").innerHTML = `
+      <span>Quy mô rủi ro: <strong class="${(gp.risk_scale || 1) >= 1 ? "pos" : "warn-text"}">${Number(gp.risk_scale || 1).toFixed(2)}x</strong></span>
+      <span>Ngưỡng chọn lọc: <strong>${minScore}</strong></span>
+      <span>Biên SL: <strong>${Number(gp.sl_width_scale || 1).toFixed(2)}x</strong></span>
+      <span>Trailing: <strong>${Number(gp.trail_width_scale || 1).toFixed(2)}x</strong></span>
+      <span>Chạm SL sớm: <strong>${Number(diag.early_sl_rate_pct || 0).toFixed(0)}%</strong></span>
+      <span>Avg R: <strong class="${pnlClass(diag.avg_r || 0)}">${Number(diag.avg_r || 0) >= 0 ? "+" : ""}${Number(diag.avg_r || 0).toFixed(2)}R</strong></span>
+    `;
+    const lessons = lrn.review_lessons || [];
+    $("learnerLessonsBox").innerHTML = lessons
+      .map((line) => `<div style="padding:6px 10px; border-radius:8px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.16);">🧠 ${line}</div>`)
+      .join("");
+  }
 
   const sats = b.satellite || [];
   $("bucketSatTop").textContent = sats.length
